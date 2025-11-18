@@ -17,6 +17,18 @@
     @if($espacios->count())
         <div class="table-responsive">
             <table class="table table-striped align-middle">
+                 <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Capacidad</th>
+                        <th>Ubicacion</th>
+                        <th></th>
+                        <th></th>
+                        
+                    </tr>
+                </thead>
                 <tbody>
                     @foreach($espacios as $esp)
                         <tr>
