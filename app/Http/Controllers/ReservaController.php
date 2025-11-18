@@ -62,7 +62,7 @@ class ReservaController extends Controller
         $reserva =Reserva::findOrFail($id);
         $espacios=Espacio::orderBy('nombre')->get();
         {
-            return view('productos.edit',compact('reserva','espacios'));
+            return view('reservas.edit',compact('reserva','espacios'));
         }
     }
 
@@ -76,13 +76,14 @@ class ReservaController extends Controller
             $data=$request->validate([
                 'solicitante'=>'required|string|max:255',
                 'fecha' =>'required|date',
-                'hora_inicio' =>'required|time',
-                'hora_fin'=>'required|time',
+                'hora_inicio' =>'required|date_format:H:i',
+                'hora_fin'=>'required|date_format:H:i',
                 'motivo'=>'nullable|string',
                 'espacio_id'=>'required|exists:espacios,id'
             ]);
-            $reserva::update($data);
-            return redirect()->route('reservas,index')->with('ok','Reserva actualizada correctamente.');
+            $reserva = Reserva::findOrFail($id);
+            $reserva->update($data);
+            return redirect()->route('reservas.index')->with('ok','Reserva actualizada correctamente.');
         }
     }
 
