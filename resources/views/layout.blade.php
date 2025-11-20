@@ -9,6 +9,7 @@
     <nav class="navbar navbar-dark bg-dark">
     <div class="container">
         <a class="navbar-brand" href="{{ route('reservas.index')}}">Reservaciones</a>
+        <a class="navbar-brand" href="{{ route('espacios.index')}}">Espacios</a>
     </div>
     </nav>
     <main class="container py-4">
